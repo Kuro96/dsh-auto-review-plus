@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Auto review Plus",
+    "description": "Review tool calls with adaptive temperature compatibility and select Auto review by default for new sessions.",
+    "detail": "docs/DETAIL.md"
+  }
+}

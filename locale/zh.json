@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "自动审查 Plus",
+    "description": "逐调用审查工具动作，自动适配 temperature，并支持新会话默认使用自动审查。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
