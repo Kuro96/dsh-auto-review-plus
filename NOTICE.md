@@ -4,4 +4,4 @@ The authorization policy, review-input reconstruction, decision parser, localize
 
 Upstream: [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/auto-review).
 
-Auto review Plus adds its own temperature-compatibility negotiation, new-session default policy, configuration, packaging, and documentation. It is distributed as the separately named third-party package `dsh-auto-review-plus`.
+Auto review Plus adds its own temperature-compatibility negotiation, review effort selection, new-session default policy, configuration, packaging, and documentation. It is distributed as the separately named third-party package `dsh-auto-review-plus`.

@@ -1,6 +1,6 @@
 # 自动审查 Plus
 
-> **安全提示：** 打开“插件”导航时曾发生设备重启，原因仍在调查。0.1.3 继续隔离自定义设置界面；原 0.1.1 安装包仍含该界面。
+> **安全提示：** 打开“插件”导航时曾发生设备重启，原因仍在调查。0.1.4 继续隔离自定义设置界面；原 0.1.1 安装包仍含该界面。
 
 [English](README.md) | 中文
 
@@ -26,7 +26,7 @@ npm pack --pack-destination build
 当 profile 没有其他 Auto 提供方时，可通过 profile 启动器安装 tarball：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.3.tgz
+dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.4.tgz
 ```
 
 安装后核对 DSH 插件管理结果和所选权限。
@@ -48,6 +48,10 @@ dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.3.tgz
 ## 审查请求的数据
 
 每次审查使用当前会话选择的提供方和模型。请求包含工作目录、保留的用户及项目指令、相关工具 schema，以及历史和待执行工具调用的参数。这些内容可能包含敏感信息。启用 Auto 前，请核对提供方的数据处理和保留政策。
+
+## 推理强度
+
+如果 GPT 模型声明支持 `medium`，且适配器的默认档位为空、`off` 或 `none`，审查请求会选择 `medium`。省略该字段时，Codex 仍可能发送模型拒绝的 `none`。其他情况沿用适配器默认值。这一选择也适用于温度兼容重试。
 
 ## 温度恢复
 

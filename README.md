@@ -1,6 +1,6 @@
 # Auto review Plus
 
-> **Safety notice:** A device reboot during Plugins navigation is under investigation. Its cause is not yet known. Version 0.1.3 keeps the custom settings UI isolated. The original 0.1.1 package still contains that UI.
+> **Safety notice:** A device reboot during Plugins navigation is under investigation. Its cause is not yet known. Version 0.1.4 keeps the custom settings UI isolated. The original 0.1.1 package still contains that UI.
 
 English | [中文](README.zh.md)
 
@@ -26,7 +26,7 @@ npm pack --pack-destination build
 When the profile has no other Auto provider, the profile launcher can install the tarball:
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.3.tgz
+dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.4.tgz
 ```
 
 Check the DSH plugin manager result and the selected permissions after installation.
@@ -48,6 +48,10 @@ The default applies before core permission initialization for newly created top-
 ## Data sent for review
 
 Each review uses the session's selected provider and model. The request includes the working directory, retained user and project instructions, relevant tool schemas, and past and pending tool-call arguments. These fields can contain sensitive data. Check the provider's processing and retention policies before enabling Auto.
+
+## Reasoning effort
+
+For GPT models that advertise `medium`, the reviewer uses it when the adapter default is absent, `off`, or `none`. Codex can send `none` when the request omits effort, even for models that reject it. Other routes keep their adapter defaults. This selection applies to review requests, including temperature retries.
 
 ## Temperature recovery
 

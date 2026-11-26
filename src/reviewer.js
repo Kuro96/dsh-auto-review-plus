@@ -491,13 +491,24 @@ async function readDecision(stream) {
 	if (final?.type !== "text" || blocks.slice(0, -1).some((block) => block.type !== "reasoning")) throw new Error("auto-review: reviewer must emit zero or more reasoning blocks followed by exactly one text block");
 	return parseDecision(final.text);
 }
+/** GPT adapters can serialize an omitted effort as `none`. Prefer a supported active level. */
+async function reviewEffort(llm, { provider, model }, signal) {
+	if (!/(?:^|\/)gpt-/i.test(model)) return;
+	const { reasoning } = await llm.resolveModelInfo(provider, model, signal);
+	if (reasoning === void 0) return;
+	const configured = reasoning.defaultEffort;
+	if (configured !== void 0 && configured !== "off" && configured !== "none") return;
+	return reasoning.efforts.find(({ id }) => id === "medium")?.id;
+}
 /** Review one frozen pending action with the fixed policy and current LLM route. */
 async function classifyRisk(ctx, agent, exec, signal, shown, temperatures) {
 	const snapshot = snapshotAutoReview(agent, exec, await ctx.workingDirectory.ensure(agent, signal), shown);
 	shown.set(snapshot.pending.key, snapshot.pending.schema);
+	const reasoningEffort = await reviewEffort(ctx.llm, snapshot, signal);
 	const options = deepFreeze({
 		provider: snapshot.provider,
 		model: snapshot.model,
+		...reasoningEffort === void 0 ? {} : { reasoningEffort },
 		system: REVIEW_POLICY,
 		messages: reviewMessages(snapshot),
 		sessionId: agent.session.id,
