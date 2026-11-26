@@ -11,7 +11,7 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["lib", "src", "scripts/build.mjs", "scripts/test-preflight.mjs", "locale", "docs", "cordis.patch.yml", "icon.svg", "NOTICE.md"],
+  "files": ["lib", "src", "scripts/build.mjs", "locale", "docs", "cordis.patch.yml", "icon.svg", "NOTICE.md"],
   "license": "MIT",
   "author": "Kuro96",
   "engines": {
@@ -44,8 +44,6 @@
   "icon": "./icon.svg",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "pretest": "node scripts/test-preflight.mjs && npm run build",
-    "test": "node --import ./tests/runtime-hook.mjs --test tests/*.test.mjs",
     "prepack": "npm run build"
   },
   "publishConfig": { "access": "public" }

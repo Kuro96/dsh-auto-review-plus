@@ -55,18 +55,6 @@ dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.3.tgz
 
 插件优先使用适配器提供的结构化失败码和 HTTP 状态，并严格匹配直接的提供方诊断。已有鉴权、限流、传输和服务端失败码保持失败行为。传输丢弃状态时，检测范围受限于其暴露的直接诊断文本；不同的原始 HTTP 响应可能因此无法区分。兼容性重发失败会返回 `AUTO_REVIEW_FAILED`。
 
-## 开发测试
-
-在源码仓库中，针对已安装的 DSH 运行时执行：
-
-```sh
-mkdir -p build
-npm pack --pack-destination build
-DSH_TEST_RUNTIME=/path/to/@deepseek-ai/dsh npm test
-```
-
-Loader 测试需要 `build` 中的安装包。npm 发行包不包含测试夹具；请在源码仓库中运行测试。测试解析器加载宿主的 peer 包。构建将通过语法检查的源模块复制到发行用 `lib` 目录。
-
 ## 许可与来源
 
 MIT。审查器基于官方 Auto review 实现，来源和改动范围见 [NOTICE](NOTICE.md)。

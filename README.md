@@ -55,18 +55,6 @@ A route initially receives `temperature: 0`. An explicit unsupported-parameter o
 
 The plugin uses the adapter's structured failure code and HTTP status when available, plus narrowly recognized direct provider diagnostics. Existing authentication, rate-limit, transport, and server failure codes retain their failure behavior. Transports that discard status restrict detection to the direct diagnostic text they expose; distinct raw HTTP responses can then be indistinguishable. A failed compatibility repeat returns `AUTO_REVIEW_FAILED`.
 
-## Development tests
-
-Run tests from a source checkout against the installed DSH runtime:
-
-```sh
-mkdir -p build
-npm pack --pack-destination build
-DSH_TEST_RUNTIME=/path/to/@deepseek-ai/dsh npm test
-```
-
-The Loader tests require the tarball in `build`. The npm package omits the test fixtures; run tests from the source checkout. The test-only resolver loads the host's peer packages. The build copies checked source modules into the published `lib` directory.
-
 ## License and origin
 
 MIT. The reviewer is derived from the official Auto review implementation, with attribution and scope recorded in [NOTICE](NOTICE.md).
