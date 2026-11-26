@@ -8,7 +8,7 @@ A third-party DSH plugin that reviews tool calls, adapts to models that reject `
 
 ## Compatibility
 
-Version `0.1.3` targets DSH `0.2.2-rc.1` and Node.js 24.9 or newer. DSH packages are external peers supplied by the host. The package has its own npm name and Cordis entry, `auto-review-plus`.
+The package requires DSH `>=0.2.2-rc.1 <0.3.0-0` and Node.js 24.9 or newer. DSH packages are external peers supplied by the host. The package has its own npm name and Cordis entry, `auto-review-plus`.
 
 Auto uses full host access after model authorization. The reviewer can misclassify an action and consumes an additional model request per reviewed tool call. Native tools and PTC inner tool calls are reviewed; direct Node effects inside a PTC program remain outside the review path.
 
@@ -41,7 +41,7 @@ The plugin defaults `defaultForNewSessions` to `true`. Configure its own entry t
     defaultForNewSessions: true
 ```
 
-The custom Plugins-page control is isolated in version 0.1.3. Configure this option through the profile patch shown above. DSH `0.2.2-rc.1` exposes the core default-permission selector separately; this plugin's flag controls Auto as a new-session override.
+The custom Plugins-page control remains isolated. Configure this option through the profile patch shown above. The plugin's flag selects Auto for new sessions independently of DSH's core default-permission setting.
 
 The default applies before core permission initialization for newly created top-level sessions. Recorded setup permissions, restored sessions, seeded sessions, and subagents retain their permissions. Manual permission changes after creation remain effective. An already existing empty session is still an existing session.
 

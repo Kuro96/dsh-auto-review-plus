@@ -8,7 +8,7 @@
 
 ## 兼容版本
 
-`0.1.3` 版本面向 DSH `0.2.2-rc.1` 和 Node.js 24.9 及以上版本。DSH 包由宿主作为外部 peer 提供。本包使用独立的 npm 包名和 Cordis 配置行 `auto-review-plus`。
+本包要求 DSH `>=0.2.2-rc.1 <0.3.0-0` 和 Node.js 24.9 或更高版本。DSH peer 依赖由宿主提供。本包使用独立的 npm 包名和 Cordis 配置行 `auto-review-plus`。
 
 Auto 在模型授权后使用完全主机访问权限。审查模型可能误判，每个被审查工具调用会增加一次模型请求。原生工具和 PTC 内层工具调用经过审查；PTC 程序中的直接 Node 操作仍处于审查范围之外。
 
@@ -41,7 +41,7 @@ dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.3.tgz
     defaultForNewSessions: true
 ```
 
-0.1.3 隔离了插件页面上的自定义控件。可通过上述 profile patch 配置该选项。DSH `0.2.2-rc.1` 的核心默认权限选择器是独立设置；本插件开关负责新会话的 Auto 默认覆盖。
+插件页面上的自定义控件保持隔离。可通过上述 profile patch 配置该选项。本插件为新会话选择 Auto 的开关独立于 DSH 核心的默认权限设置。
 
 默认策略在新建顶层会话的核心权限初始化前应用。已记录的 setup 权限、恢复会话、seed 会话和子会话保留其权限。创建后的手动权限切换继续生效。已经存在的空白会话也属于已有会话。
 
