@@ -1,6 +1,6 @@
 # 自动审查 Plus
 
-> **安全提示：** 打开“插件”导航时曾发生设备重启，原因仍在调查。0.1.4 继续隔离自定义设置界面；原 0.1.1 安装包仍含该界面。
+> **安全提示：** 打开“插件”导航时曾发生设备重启，原因仍在调查。0.1.5 继续隔离自定义设置界面；原 0.1.1 安装包仍含该界面。
 
 [English](README.md) | 中文
 
@@ -8,7 +8,7 @@
 
 ## 兼容版本
 
-本包要求 DSH `>=0.2.2-rc.1 <0.3.0-0` 和 Node.js 24.9 或更高版本。DSH peer 依赖由宿主提供。本包使用独立的 npm 包名和 Cordis 配置行 `auto-review-plus`。
+本包要求 DSH `^0.3.0-rc.2` 和 Node.js `^24.22.3 || >=26.13.1`。DSH peer 依赖由宿主提供。本包使用独立的 npm 包名和 Cordis 配置行 `auto-review-plus`。
 
 Auto 在模型授权后使用完全主机访问权限。审查模型可能误判，每个被审查工具调用会增加一次模型请求。原生工具和 PTC 内层工具调用经过审查；PTC 程序中的直接 Node 操作仍处于审查范围之外。
 
@@ -26,7 +26,7 @@ npm pack --pack-destination build
 当 profile 没有其他 Auto 提供方时，可通过 profile 启动器安装 tarball：
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.4.tgz
+dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.5.tgz
 ```
 
 安装后核对 DSH 插件管理结果和所选权限。

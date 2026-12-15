@@ -1,6 +1,6 @@
 # Auto review Plus
 
-A device reboot during Plugins navigation is under investigation. The cause is not yet known. Version 0.1.4 keeps the custom settings UI isolated.
+A device reboot during Plugins navigation is under investigation. The cause is not yet known. Version 0.1.5 keeps the custom settings UI isolated.
 
 Review tool calls with the current agent's provider and model. A permitted action executes with Full access; a denied action follows the Session's approval policy.
 

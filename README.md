@@ -1,6 +1,6 @@
 # Auto review Plus
 
-> **Safety notice:** A device reboot during Plugins navigation is under investigation. Its cause is not yet known. Version 0.1.4 keeps the custom settings UI isolated. The original 0.1.1 package still contains that UI.
+> **Safety notice:** A device reboot during Plugins navigation is under investigation. Its cause is not yet known. Version 0.1.5 keeps the custom settings UI isolated. The original 0.1.1 package still contains that UI.
 
 English | [中文](README.zh.md)
 
@@ -8,7 +8,7 @@ A third-party DSH plugin that reviews tool calls, adapts to models that reject `
 
 ## Compatibility
 
-The package requires DSH `>=0.2.2-rc.1 <0.3.0-0` and Node.js 24.9 or newer. DSH packages are external peers supplied by the host. The package has its own npm name and Cordis entry, `auto-review-plus`.
+The package requires DSH `^0.3.0-rc.2` and Node.js `^24.22.3 || >=26.13.1`. DSH packages are external peers supplied by the host. The package has its own npm name and Cordis entry, `auto-review-plus`.
 
 Auto uses full host access after model authorization. The reviewer can misclassify an action and consumes an additional model request per reviewed tool call. Native tools and PTC inner tool calls are reviewed; direct Node effects inside a PTC program remain outside the review path.
 
@@ -26,7 +26,7 @@ npm pack --pack-destination build
 When the profile has no other Auto provider, the profile launcher can install the tarball:
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.4.tgz
+dsh plugin --profile web add /absolute/path/dsh-auto-review-plus-0.1.5.tgz
 ```
 
 Check the DSH plugin manager result and the selected permissions after installation.

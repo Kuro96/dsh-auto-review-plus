@@ -144,7 +144,7 @@ export function apply(ctx, config) {
         if (ctx.approval.overrideOf(session) !== target.approval) {
           setApprovalPolicy(session, target.approval);
         }
-        await ctx.parallel(session, 'session/flush', session);
+        await ctx.sessions.flush(session);
         target.status = 'restored';
         persist();
       }
